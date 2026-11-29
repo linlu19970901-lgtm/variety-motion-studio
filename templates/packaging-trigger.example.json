@@ -1,0 +1,117 @@
+{
+  "version": "0.6.0",
+  "scene": {
+    "type": "teaching_or_variety",
+    "dialogue": "",
+    "action": "",
+    "emotional_shift": "",
+    "must_keep_visible": [
+      "face",
+      "hands",
+      "main_object",
+      "base_subtitle"
+    ]
+  },
+  "triggers": [
+    {
+      "trigger": "object_first_appears",
+      "condition": "食材/道具/人物身份/地点首次成为理解重点",
+      "packaging": "object_label",
+      "rules": {
+        "text_length": "2-5 Chinese chars",
+        "position": "near-object",
+        "animation": "light-in",
+        "avoid": "screen-center default"
+      }
+    },
+    {
+      "trigger": "main_action_with_ongoing_reaction",
+      "condition": "主画面必须看动作，但人物表情/讲话仍有价值",
+      "packaging": "reaction_pip",
+      "rules": {
+        "shape": "circle_or_soft-mask",
+        "duration": "short",
+        "source": "must come from real reaction footage"
+      }
+    },
+    {
+      "trigger": "light_comedy_peak",
+      "condition": "真实表情已成立，只需标点式强化",
+      "packaging": "micro_emotion_sticker",
+      "rules": {
+        "size": "small",
+        "duration": "brief",
+        "examples": [
+          "sweat",
+          "exclamation",
+          "scribble"
+        ]
+      }
+    },
+    {
+      "trigger": "explanation_or_ratio",
+      "condition": "需要补充超过一行的原理/比例/知识",
+      "packaging": "info_card",
+      "rules": {
+        "position": "non-action area",
+        "duration": "readable",
+        "avoid": "big caption"
+      }
+    },
+    {
+      "trigger": "strong_metaphor_or_fantasy",
+      "condition": "台词中出现明确比喻、自我想象、角色幻想",
+      "packaging": "ai_fantasy_cutaway",
+      "rules": {
+        "duration_s": "0.5-1.5",
+        "visual": "imagegen",
+        "return_to_reality": true
+      }
+    },
+    {
+      "trigger": "chapter_change",
+      "condition": "操作阶段或叙事章节发生明确变化",
+      "packaging": "strong_transition_once",
+      "rules": {
+        "frequency": "low",
+        "avoid": "every cut"
+      }
+    },
+    {
+      "trigger": "collectible_summary",
+      "condition": "结尾存在可保存的步骤、配方、清单",
+      "packaging": "summary_card",
+      "rules": {
+        "priority": "clarity",
+        "animation": "minimal"
+      }
+    }
+  ],
+  "hierarchy": [
+    "base_subtitles",
+    "object_or_step_labels",
+    "comedy_emphasis",
+    "info_card_or_reaction_pip"
+  ],
+  "density": {
+    "max_primary_packaging_focus": 1,
+    "base_subtitles_can_persist": true,
+    "secondary_packaging": "content-triggered-not-time-interval",
+    "avoid_simultaneous": [
+      "reaction_pip+info_card+large_comedy_caption"
+    ]
+  },
+  "jianying_native_mapping": {
+    "base_subtitles": "Auto captions + manual proofreading",
+    "object_label": "Transparent PNG or text + 2-3 keyframes",
+    "reaction_pip": "PIP + circular mask + decorative outline",
+    "micro_sticker": "Transparent PNG/GIF + slight scale/rotate",
+    "info_card": "Layered card + readable hold",
+    "fantasy_cutaway": "Image generation + short cutaway",
+    "summary_card": "Static card with minimal motion"
+  },
+  "verification": {
+    "target_version_verified": false,
+    "note": "Menus and availability vary by Jianying/CapCut platform and version."
+  }
+}
