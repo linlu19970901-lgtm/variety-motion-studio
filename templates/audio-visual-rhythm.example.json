@@ -1,0 +1,115 @@
+{
+  "version": "0.7.0",
+  "source_analysis": {
+    "duration_s": 178.383,
+    "shot_interval_median_s": 2,
+    "pacing_sections": [
+      {
+        "range_s": [
+          0,
+          30
+        ],
+        "role": "establish",
+        "approx_cut_interval_s": 2.3
+      },
+      {
+        "range_s": [
+          30,
+          60
+        ],
+        "role": "accelerate",
+        "approx_cut_interval_s": 1.9
+      },
+      {
+        "range_s": [
+          60,
+          90
+        ],
+        "role": "peak-density",
+        "approx_cut_interval_s": 1.8
+      },
+      {
+        "range_s": [
+          90,
+          120
+        ],
+        "role": "maintain",
+        "approx_cut_interval_s": 2
+      },
+      {
+        "range_s": [
+          120,
+          150
+        ],
+        "role": "decelerate",
+        "approx_cut_interval_s": 3
+      },
+      {
+        "range_s": [
+          150,
+          178.38
+        ],
+        "role": "reaction-and-summary",
+        "approx_cut_interval_s": 3
+      }
+    ],
+    "measured_silence_regions_s": [
+      [
+        10.804,
+        11.15
+      ],
+      [
+        96.363,
+        96.668
+      ],
+      [
+        97.396,
+        97.913
+      ],
+      [
+        98.509,
+        98.903
+      ],
+      [
+        157.023,
+        157.387
+      ],
+      [
+        158.808,
+        159.564
+      ],
+      [
+        161.44,
+        162.052
+      ],
+      [
+        175.657,
+        176.744
+      ]
+    ]
+  },
+  "rules": {
+    "detect": [
+      "cut",
+      "audio_peak",
+      "audio_drop",
+      "speech_pause",
+      "caption_trigger",
+      "reaction"
+    ],
+    "do_not_assume": "audio peak == sound effect",
+    "dialogue_priority": true,
+    "silence_reduces_packaging_density": true,
+    "ending_should_consider_deceleration": true
+  },
+  "output_per_event": {
+    "time_s": 0,
+    "visual_event": "",
+    "audio_event": "peak|drop|steady|unknown",
+    "purpose": "",
+    "packaging": "",
+    "sfx_recommendation": "",
+    "confidence": "low|medium|high",
+    "evidence": []
+  }
+}
