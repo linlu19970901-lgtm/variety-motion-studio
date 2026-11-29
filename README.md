@@ -1,8 +1,17 @@
-# Variety Motion Studio v0.6.0
+# Variety Motion Studio v0.7.0
 
 **面向剪映新手的原创综艺花字与视频包装设计 Skill。**
 
 聚焦三件事：有创意的花字文案、统一的专业美术设计，以及能被剪映直接使用的透明 PNG 素材。
+
+## v0.7 — 声音与剪辑节奏继续学习
+继续研究同一用户上传样本后，新增了“声音不是装饰，而是剪辑结构”的规则。样本实测呈现明显的**中段加速、后段放慢**，并有多段短暂近静音与人物从容/品尝/结尾画面相邻。
+
+新增：
+- [声音、切镜节奏与包装同步研究](references/user-video-study-audio-rhythm.md)
+- [Audio-Visual Rhythm JSON 示例](templates/audio-visual-rhythm.example.json)
+
+Skill 现在需要同时处理：镜头密度、音量峰值/下沉、人物反应、花字触发和 BGM 留白。**没有足够证据时不把音量峰值直接命名为某种音效。**
 
 ## v0.6 真人动态表情包与肖像贴纸（新增）
 新增 [真人肖像动态贴纸工作流](references/realistic-portrait-sticker-motion.md)，面向参考照片制作 **身份一致、头部 die-cut 抠图、统一白边浅投影、三段情绪转折、真实透明 GIF/APNG/剪映分层动画**。规范覆盖分镜节拍、眉眼嘴微表情、头部锚点、蓝色发愁符号与黄色灯泡等贴纸特效、帧间一致性及 Alpha 检查。强调只有透明精灵表时不能宣称已有 GIF。工作流属于制作规范，尚未内置人像生成/重演 API。
